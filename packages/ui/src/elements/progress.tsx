@@ -21,7 +21,7 @@ const Progress = ({ className, value, orientation = 'horizontal', ref, ...props 
         {...props}
     >
         <ProgressPrimitive.Indicator
-            className="h-full w-full flex-1 bg-primary transition-all"
+            className="h-full w-full flex-1 bg-destructive transition-all"
             style={{
                 transform:
                     orientation === 'horizontal'
