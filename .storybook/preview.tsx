@@ -77,8 +77,8 @@ const preview: Preview = {
     loaders: [mswLoader()],
     parameters: {
         ...visualCheck({
-            // picsum.photos answers each request with a random photo.
-            masks: { picsum: { host: 'picsum.photos' } },
+            // picsum.photos answers each request with a random photo, and Unsplash's CDN sends CI other bytes.
+            masks: { picsum: { host: 'picsum.photos' }, unsplash: { host: 'images.unsplash.com' } },
             wait: async () => {
                 await waitForRequests();
                 await waitForQuietDom();
