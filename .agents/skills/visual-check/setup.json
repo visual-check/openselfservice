@@ -1,0 +1,12 @@
+{
+    "cli": {
+        "command": ["npx", "--no-install", "visual-check"],
+        "cwd": "../../.."
+    },
+    "storybooks": {
+        "o2s": {
+            "command": ["npm", "run", "storybook"],
+            "cwd": "../../.."
+        }
+    }
+}

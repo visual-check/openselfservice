@@ -35,6 +35,7 @@ const config: StorybookConfig = {
         '@storybook/addon-themes',
         '@storybook/addon-vitest',
         'msw-storybook-addon',
+        '@visual-check/storybook-addon',
     ],
     framework: {
         name: '@storybook/nextjs-vite',

@@ -3,6 +3,7 @@ import { withThemeByClassName } from '@storybook/addon-themes';
 import type { Preview } from '@storybook/nextjs-vite';
 import { createNavigation } from '@storybook/nextjs-vite/navigation.mock';
 import { createRouter } from '@storybook/nextjs-vite/router.mock';
+import { waitForRequests, watchRequests } from '@visual-check/storybook';
 import { mswLoader } from 'msw-storybook-addon/csf3';
 import { NextIntlClientProvider } from 'next-intl';
 import React from 'react';
@@ -21,6 +22,28 @@ import '../apps/frontend/src/styles/global.css';
 
 import { globalProviderConfig, globalProviderCurrentTheme, globalProviderLabels, globalProviderThemes } from './data';
 import { cartAndCheckoutHandlers } from './mocks/handlers/cart-handlers';
+import { visualCheck } from './visual-check';
+
+watchRequests();
+
+// Recharts animates its bars and lines from a script, which visual-check's end state can't finish: wait until
+// the story's DOM stops changing.
+const waitForQuietDom = (quietMs = 300, maxMs = 5000) =>
+    new Promise<void>((resolve) => {
+        let timer: ReturnType<typeof setTimeout>;
+        const observer = new MutationObserver(() => {
+            clearTimeout(timer);
+            timer = setTimeout(done, quietMs);
+        });
+        const done = () => {
+            observer.disconnect();
+            clearTimeout(limit);
+            resolve();
+        };
+        const limit = setTimeout(done, maxMs);
+        observer.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+        timer = setTimeout(done, quietMs);
+    });
 
 createRouter({});
 createNavigation({});
@@ -53,6 +76,14 @@ const ReadmeDocsPage = () => {
 const preview: Preview = {
     loaders: [mswLoader()],
     parameters: {
+        ...visualCheck({
+            // picsum.photos answers each request with a random photo.
+            masks: { picsum: { host: 'picsum.photos' } },
+            wait: async () => {
+                await waitForRequests();
+                await waitForQuietDom();
+            },
+        }),
         msw: {
             handlers: cartAndCheckoutHandlers,
         },

@@ -31,7 +31,9 @@
         "test:storybook": "vitest --project=storybook",
         "clean": "npm exec --workspaces -- rimraf --glob node_modules dist .next .turbo \"*.tsbuildinfo\" && rimraf --glob node_modules dist .next .turbo \"*.tsbuildinfo\"",
         "clean:output": "npm exec --workspaces -- rimraf --glob dist .next .turbo \"*.tsbuildinfo\" && rimraf --glob dist .next .turbo \"*.tsbuildinfo\"",
-        "test:hooks": "vitest run --project=hooks"
+        "test:hooks": "vitest run --project=hooks",
+        "visual:check": "visual-check test",
+        "visual:update": "visual-check update"
     },
     "engines": {
         "node": ">=24.15.0"
@@ -62,6 +64,10 @@
         "@types/fs-extra": "^11.0.4",
         "@types/prompts": "^2.4.9",
         "@types/unzipper": "^0.10.11",
+        "@visual-check/chromium": "158.0.0",
+        "@visual-check/cli": "0.2.4",
+        "@visual-check/storybook": "0.2.4",
+        "@visual-check/storybook-addon": "0.2.4",
         "@vitejs/plugin-react": "^6.3.0",
         "@vitest/browser-playwright": "^4.1.11",
         "@vitest/coverage-v8": "^4.1.11",
