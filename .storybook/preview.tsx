@@ -3,6 +3,7 @@ import { withThemeByClassName } from '@storybook/addon-themes';
 import type { Preview } from '@storybook/nextjs-vite';
 import { createNavigation } from '@storybook/nextjs-vite/navigation.mock';
 import { createRouter } from '@storybook/nextjs-vite/router.mock';
+import { waitForQuietDom, waitForRequests, watchRequests } from '@visual-check/storybook';
 import { mswLoader } from 'msw-storybook-addon/csf3';
 import { NextIntlClientProvider } from 'next-intl';
 import React from 'react';
@@ -21,6 +22,9 @@ import '../apps/frontend/src/styles/global.css';
 
 import { globalProviderConfig, globalProviderCurrentTheme, globalProviderLabels, globalProviderThemes } from './data';
 import { cartAndCheckoutHandlers } from './mocks/handlers/cart-handlers';
+import { visualCheck } from './visual-check';
+
+watchRequests();
 
 createRouter({});
 createNavigation({});
@@ -53,6 +57,15 @@ const ReadmeDocsPage = () => {
 const preview: Preview = {
     loaders: [mswLoader()],
     parameters: {
+        ...visualCheck({
+            // picsum.photos answers each request with a random photo, and Unsplash's CDN sends CI other bytes.
+            masks: { picsum: { host: 'picsum.photos' }, unsplash: { host: 'images.unsplash.com' } },
+            // Blocks load their data through MSW, then Recharts animates from a script: wait for both.
+            wait: async () => {
+                await waitForRequests();
+                await waitForQuietDom();
+            },
+        }),
         msw: {
             handlers: cartAndCheckoutHandlers,
         },
