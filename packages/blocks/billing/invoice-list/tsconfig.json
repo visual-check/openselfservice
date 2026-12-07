@@ -9,6 +9,7 @@
         "declaration": true,
         "declarationMap": true
     },
+    "files": [],
     "references": [
         { "path": "./tsconfig.frontend.json" },
         { "path": "./tsconfig.api.json" },
