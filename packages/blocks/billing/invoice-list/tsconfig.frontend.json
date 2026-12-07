@@ -17,5 +17,6 @@
         "src/api-harmonization/invoice-list.model.ts",
         "src/api-harmonization/invoice-list.request.ts",
         "src/sdk"
-    ]
+    ],
+    "exclude": ["src/**/*.stories.*"]
 }

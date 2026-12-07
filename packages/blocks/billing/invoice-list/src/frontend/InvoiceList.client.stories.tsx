@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
+import { visualCheck } from '../../../../../../.storybook/visual-check';
+
 import readme from '../../README.md?raw';
 
 import { InvoiceListPure } from './InvoiceList.client';
@@ -8,7 +10,7 @@ const meta = {
     title: 'Blocks/Billing/InvoiceList',
     component: InvoiceListPure,
     tags: ['autodocs'],
-    parameters: { readme },
+    parameters: { readme, ...visualCheck({ readyTimeout: 15_000 }) },
 } satisfies Meta<typeof InvoiceListPure>;
 
 export default meta;
